@@ -94,10 +94,10 @@ fi
 git "${git_args[@]}" add ~/"$filepath"
 
 if git "${git_args[@]}" commit --verbose --edit -m "Update ${filepath}"; then
-    print "File ~/$filepath successfully commited"
+    print "File ~/$filepath successfully committed"
 else
     print 'Restoring staged file'
     git "${git_args[@]}" restore --staged ~/"$filepath"
-    print "File ~/$filepath is modified but not commited"
+    print "File ~/$filepath is modified but not committed"
     return 1
 fi
