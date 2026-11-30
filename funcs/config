@@ -73,24 +73,31 @@ if [[ -z "$filepath" ]]; then
     return
 fi
 
+# Always start by restoring potentially staged file (this is an idempotent action)
+git "${git_args[@]}" restore --staged ~/"$filepath"
+
+# Edit configuration file
 $EDITOR ~/"$filepath"
 
 if grep -q zenlib-noautocommit ~/"$filepath"; then
     print "No-autocommit label detected for $filepath"
+    return
+fi
+
+# Check if file is modified in the work tree
+if ! git "${git_args[@]}" status --short ~/"$filepath" | grep -qE '^.M'; then
+    print 'Nothing to commit'
+    return
+fi
+
+# File is modified
+git "${git_args[@]}" add ~/"$filepath"
+
+if git "${git_args[@]}" commit --verbose --edit -m "Update ${filepath}"; then
+    print "File ~/$filepath successfully commited"
 else
-    if git "${git_args[@]}" status --short ~/"$filepath" | grep -q M; then
-        git "${git_args[@]}" diff ~/"$filepath"
-        typeset REPLY
-        if ! read -sq "?Commit changes? (y/n) "; then
-            print '\n\033[1;33mChanges not commited\033[0m'
-            return
-        fi
-        # File is modified
-        git "${git_args[@]}" add ~/"$filepath"
-        git "${git_args[@]}" commit -m "Update ${filepath}"
-        git "${git_args[@]}" show "$(git "${git_args[@]}" rev-parse HEAD)"
-        print '\n\033[1;32mChanges commited\033[0m'
-    else
-        print 'Nothing to commit'
-    fi
+    print 'Restoring staged file'
+    git "${git_args[@]}" restore --staged ~/"$filepath"
+    print "File ~/$filepath is modified but not commited"
+    return 1
 fi
