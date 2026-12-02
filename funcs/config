@@ -64,7 +64,7 @@ fzf_args=(
 )
 
 typeset -a config_files
-config_files=$(git "${git_args[@]}" ls-tree -r --name-only --full-name --full-tree master)
+config_files=$(git "${git_args[@]}" ls-tree -r --name-only --full-tree HEAD)
 
 typeset filepath="$(print -l $config_files | fzf "${fzf_args[@]}")"
 
