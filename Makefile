@@ -1,4 +1,4 @@
-SHELL := /usr/bin/zsh
+SHELL := /bin/zsh
 
 targetdir := ~/.local/share/zsh/zenlib
 
