@@ -67,7 +67,7 @@ fzf_args=(
     --info='inline-right'
     --cycle
     --no-mouse
-    --preview='tree -L 1 -C --dirsfirst {}'
+    --preview='if [[ -r {}/README.md ]]; then leaf --inline ansi {}/README.md; else tree -L 1 -C --dirsfirst {}; fi'
     --bind='focus:transform-header:git -C {} branch --show-current || echo "No branch checked out"'
     --ellipsis='󰇘'
 )
