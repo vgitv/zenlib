@@ -1,0 +1,7 @@
+#!/bin/zsh
+emulate -L zsh
+setopt no_unset pipe_fail err_return warn_create_global
+
+pushd "${ZENLIB_DOC_LOCATION:-$HOME/Code/vgitv/notes}"
+leaf $(find -name '*.md' | fzf --preview='leaf --inline ansi {}')
+popd
