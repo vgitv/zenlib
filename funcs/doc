@@ -43,7 +43,15 @@ fzf_args=(
     --ellipsis='󰇘'
 )
 
-leaf "$(find . -name '*.md' | fzf "${fzf_args[@]}")"
+typeset markdown_file=$(find . -name '*.md' | fzf "${fzf_args[@]}")
+
+if [[ -z "$markdown_file" ]]; then
+    print 'No file selected'
+    popd
+    return
+fi
+
+leaf "$markdown_file"
 
 git status --short
 
