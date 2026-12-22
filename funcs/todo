@@ -2,6 +2,4 @@
 emulate -L zsh
 setopt no_unset pipe_fail err_return warn_create_global
 
-pushd ~/Code/vmacp/todo
-"$EDITOR" todo.md
-popd
+"$EDITOR" "$HOME/Code/$(git config user.name)/todo"
