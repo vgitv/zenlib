@@ -2,4 +2,15 @@
 emulate -L zsh
 setopt no_unset pipe_fail err_return warn_create_global
 
-"$EDITOR" "$HOME/Code/$(git config user.name)/todo"
+# Go to todo repository and open the last modified file.
+
+pushd "$HOME/Code/$(git config user.name)/todo"
+
+typeset last_modified_file
+
+# See https://zsh.sourceforge.io/Doc/Release/Expansion.html#Glob-Qualifiers
+last_modified_file=$(ls -t1 *(.) | head -n 1)
+
+nvim -c 'Neotree' -c 'wincmd l' "$last_modified_file"
+
+popd
