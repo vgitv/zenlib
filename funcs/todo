@@ -4,7 +4,7 @@ setopt no_unset pipe_fail err_return warn_create_global
 
 # Go to todo repository and open the last modified file.
 
-pushd "$HOME/Code/$(git config user.name)/todo"
+pushd "$HOME/Code/$(git config --global user.name)/todo"
 
 typeset last_modified_file
 
